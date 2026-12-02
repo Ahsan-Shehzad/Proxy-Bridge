@@ -1,0 +1,827 @@
+# Proxy Bridge / VPN.AC SecureProxy / Clash Verge Rev (Mihomo)
+# Generated: 2026-11-01T07:21:33.127Z; locations: 70.
+# TEMPLATE ONLY: replace YOUR_VPN_USERNAME and YOUR_VPN_PASSWORD before use.
+# Import as a local profile, select Rule mode, then choose a server in VPNAC.
+# Exclusions require Rule mode. DIRECT rules precede the UDP block and VPN catch-all.
+# Excluded websites and direct destinations use system DNS; other DNS uses proxied DoH.
+# Windows app rules match executable paths, not Edge app IDs or command-line arguments.
+mixed-port: 7897
+allow-lan: false
+bind-address: "127.0.0.1"
+mode: "rule"
+find-process-mode: "always"
+log-level: "warning"
+ipv6: true
+profile:
+  store-selected: true
+tun:
+  enable: false
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: "fake-ip"
+  fake-ip-range: "198.18.0.1/16"
+  prefer-h3: false
+  respect-rules: true
+  default-nameserver:
+    - "system"
+  proxy-server-nameserver:
+    - "system"
+  direct-nameserver:
+    - "system"
+  direct-nameserver-follow-policy: false
+  nameserver-policy:
+    "+.pintia.cn":
+      - "system"
+    "+.chaoxing.com":
+      - "system"
+  fake-ip-filter:
+    - "+.pintia.cn"
+    - "+.chaoxing.com"
+  nameserver:
+    - "https://1.1.1.1/dns-query#VPNAC"
+    - "https://1.0.0.1/dns-query#VPNAC"
+proxies:
+  -
+    name: "🇦🇺 Australia - Melbourne (new) (au2)"
+    type: "http"
+    server: "au2.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "au2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇦🇺 Australia - Sydney (au1)"
+    type: "http"
+    server: "au1.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "au1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇭🇰 Hong Kong (hk2)"
+    type: "http"
+    server: "hk2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "hk2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇮🇳 India - Bangalore (in1)"
+    type: "http"
+    server: "in1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "in1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - Tokyo 2 (jp2)"
+    type: "http"
+    server: "jp2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - Tokyo 3 (jp3)"
+    type: "http"
+    server: "jp3.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - Tokyo 4 (jp4)"
+    type: "http"
+    server: "jp4.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - Tokyo 5 (jp5)"
+    type: "http"
+    server: "jp5.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp5.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - Tokyo (jp1)"
+    type: "http"
+    server: "jp1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇳🇿 New Zealand - Auckland (new) (nz1)"
+    type: "http"
+    server: "nz1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "nz1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇸🇬 Singapore 2 (sg2)"
+    type: "http"
+    server: "sg2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "sg2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇸🇬 Singapore (sg1)"
+    type: "http"
+    server: "sg1.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "sg1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇹🇼 Taiwan 1 (tw1)"
+    type: "http"
+    server: "tw1.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "tw1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇦 Canada - France (ca1fr1)"
+    type: "http"
+    server: "ca1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ca1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇦 Canada - Switzerland (ca1ch1)"
+    type: "http"
+    server: "ca1.cachezone.net"
+    port: 14443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ca1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇫🇷 France - Romania (fr1ro1)"
+    type: "http"
+    server: "fr1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "fr1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇩🇪 Germany - Switzerland (new) (de2ch1)"
+    type: "http"
+    server: "de2.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "de2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇭🇰 Hong Kong - US West (LA new) (hk3us3b)"
+    type: "http"
+    server: "hk3.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "hk3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇭🇰 Hong Kong - US West (San Jose new) (hk3us3f)"
+    type: "http"
+    server: "hk3.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "hk3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - UK (new) (jp4uk3)"
+    type: "http"
+    server: "jp4.cachezone.net"
+    port: 14443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇯🇵 Japan - US West (LA new) (jp3us3c)"
+    type: "http"
+    server: "jp3.cachezone.net"
+    port: 14443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "jp3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇷🇴 Romania - US (Chicago new) (ro1us4)"
+    type: "http"
+    server: "ro1.cachezone.net"
+    port: 80
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ro1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US (Chicago) - Netherlands (new) (us4nl2)"
+    type: "http"
+    server: "us4.cachezone.net"
+    port: 14444
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US (Chicago) - UK (new) (us4uk3)"
+    type: "http"
+    server: "us4.cachezone.net"
+    port: 14443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇦🇹 Austria - Vienna (at1)"
+    type: "http"
+    server: "at1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "at1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇧🇪 Belgium - Brussels (be1)"
+    type: "http"
+    server: "be1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "be1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇧🇬 Bulgaria - Sofia (bg1)"
+    type: "http"
+    server: "bg1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "bg1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇿 Czech Republic - Mesice (cz1)"
+    type: "http"
+    server: "cz1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "cz1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇩🇰 Denmark - Copenhagen (dk1)"
+    type: "http"
+    server: "dk1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "dk1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇫🇮 Finland - Helsinki (fi1)"
+    type: "http"
+    server: "fi1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "fi1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇫🇷 France - Roubaix (fr1)"
+    type: "http"
+    server: "fr1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "fr1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇩🇪 Germany - Frankfurt 2 (de2)"
+    type: "http"
+    server: "de2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "de2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇩🇪 Germany - Frankfurt (de1)"
+    type: "http"
+    server: "de1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "de1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇭🇺 Hungary - Budapest (hu1)"
+    type: "http"
+    server: "hu1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "hu1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇮🇪 Ireland - Dublin (ie1)"
+    type: "http"
+    server: "ie1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ie1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇮🇹 Italy - Milan (it1)"
+    type: "http"
+    server: "it1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "it1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇱🇹 Lithuania - Siauliai (lt1)"
+    type: "http"
+    server: "lt1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "lt1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇳🇱 Netherlands - Amsterdam 2 (nl2)"
+    type: "http"
+    server: "nl2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "nl2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇳🇱 Netherlands - Amsterdam (nl1)"
+    type: "http"
+    server: "nl1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "nl1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇳🇴 Norway - Oslo (no1)"
+    type: "http"
+    server: "no1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "no1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇵🇱 Poland - Warsaw (pl1)"
+    type: "http"
+    server: "pl1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "pl1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇵🇹 Portugal - Lisbon (pt1)"
+    type: "http"
+    server: "pt1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "pt1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇷🇴 Romania - Bucharest (ro1)"
+    type: "http"
+    server: "ro1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ro1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇷🇺 Russia - Saint Petersburg (ru1)"
+    type: "http"
+    server: "ru1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ru1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇪🇸 Spain - Valencia (es1)"
+    type: "http"
+    server: "es1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "es1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇸🇪 Sweden - Stockholm (se1)"
+    type: "http"
+    server: "se1.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "se1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇭 Switzerland - Zurich (ch1)"
+    type: "http"
+    server: "ch1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ch1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇬🇧 UK - London 2 (uk2)"
+    type: "http"
+    server: "uk2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "uk2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇬🇧 UK - London 3 (uk3)"
+    type: "http"
+    server: "uk3.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "uk3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇬🇧 UK - London (uk1)"
+    type: "http"
+    server: "uk1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "uk1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇦 Ukraine - Kharkiv (ua1)"
+    type: "http"
+    server: "ua1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ua1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇦 Canada - Montreal (ca1)"
+    type: "http"
+    server: "ca1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ca1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇦 Canada - Toronto (new) (ca4)"
+    type: "http"
+    server: "ca4.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ca4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇨🇦 Canada - Vancouver (ca2)"
+    type: "http"
+    server: "ca2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "ca2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US Central - Chicago (us4)"
+    type: "http"
+    server: "us4.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us4.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US Central - Dallas (us7)"
+    type: "http"
+    server: "us7.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us7.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US East - Atlanta (us2)"
+    type: "http"
+    server: "us2.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us2.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US East - Miami (new) (us27)"
+    type: "http"
+    server: "us27.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us27.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US East - New York 2 (us1a)"
+    type: "http"
+    server: "us1a.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us1a.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US East - New York 3 (us1b)"
+    type: "http"
+    server: "us1b.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us1b.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US East - New York (us1)"
+    type: "http"
+    server: "us1.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us1.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Los Angeles 1 (us3)"
+    type: "http"
+    server: "us3.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us3.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Los Angeles 2 (us3a)"
+    type: "http"
+    server: "us3a.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us3a.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Los Angeles 4 (us3c)"
+    type: "http"
+    server: "us3c.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us3c.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Los Angeles 5(CN2) (us16)"
+    type: "http"
+    server: "us16.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us16.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - San Francisco (us3d)"
+    type: "http"
+    server: "us3d.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us3d.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - San Jose 2 (us3f)"
+    type: "http"
+    server: "us3f.cachezone.net"
+    port: 4443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us3f.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Seattle 2 (new) (us19)"
+    type: "http"
+    server: "us19.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us19.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇺🇸 US West - Seattle (us5)"
+    type: "http"
+    server: "us5.cachezone.net"
+    port: 443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "us5.cachezone.net"
+    skip-cert-verify: false
+  -
+    name: "🇧🇷 Brazil - Sao Paulo (new) (br1)"
+    type: "http"
+    server: "br1.cachezone.net"
+    port: 1443
+    username: "YOUR_VPN_USERNAME"
+    password: "YOUR_VPN_PASSWORD"
+    tls: true
+    sni: "br1.cachezone.net"
+    skip-cert-verify: false
+proxy-groups:
+  -
+    name: "VPNAC"
+    type: "select"
+    disable-udp: true
+    proxies:
+      - "🇮🇳 India - Bangalore (in1)"
+      - "🇦🇺 Australia - Melbourne (new) (au2)"
+      - "🇦🇺 Australia - Sydney (au1)"
+      - "🇭🇰 Hong Kong (hk2)"
+      - "🇯🇵 Japan - Tokyo 2 (jp2)"
+      - "🇯🇵 Japan - Tokyo 3 (jp3)"
+      - "🇯🇵 Japan - Tokyo 4 (jp4)"
+      - "🇯🇵 Japan - Tokyo 5 (jp5)"
+      - "🇯🇵 Japan - Tokyo (jp1)"
+      - "🇳🇿 New Zealand - Auckland (new) (nz1)"
+      - "🇸🇬 Singapore 2 (sg2)"
+      - "🇸🇬 Singapore (sg1)"
+      - "🇹🇼 Taiwan 1 (tw1)"
+      - "🇨🇦 Canada - France (ca1fr1)"
+      - "🇨🇦 Canada - Switzerland (ca1ch1)"
+      - "🇫🇷 France - Romania (fr1ro1)"
+      - "🇩🇪 Germany - Switzerland (new) (de2ch1)"
+      - "🇭🇰 Hong Kong - US West (LA new) (hk3us3b)"
+      - "🇭🇰 Hong Kong - US West (San Jose new) (hk3us3f)"
+      - "🇯🇵 Japan - UK (new) (jp4uk3)"
+      - "🇯🇵 Japan - US West (LA new) (jp3us3c)"
+      - "🇷🇴 Romania - US (Chicago new) (ro1us4)"
+      - "🇺🇸 US (Chicago) - Netherlands (new) (us4nl2)"
+      - "🇺🇸 US (Chicago) - UK (new) (us4uk3)"
+      - "🇦🇹 Austria - Vienna (at1)"
+      - "🇧🇪 Belgium - Brussels (be1)"
+      - "🇧🇬 Bulgaria - Sofia (bg1)"
+      - "🇨🇿 Czech Republic - Mesice (cz1)"
+      - "🇩🇰 Denmark - Copenhagen (dk1)"
+      - "🇫🇮 Finland - Helsinki (fi1)"
+      - "🇫🇷 France - Roubaix (fr1)"
+      - "🇩🇪 Germany - Frankfurt 2 (de2)"
+      - "🇩🇪 Germany - Frankfurt (de1)"
+      - "🇭🇺 Hungary - Budapest (hu1)"
+      - "🇮🇪 Ireland - Dublin (ie1)"
+      - "🇮🇹 Italy - Milan (it1)"
+      - "🇱🇹 Lithuania - Siauliai (lt1)"
+      - "🇳🇱 Netherlands - Amsterdam 2 (nl2)"
+      - "🇳🇱 Netherlands - Amsterdam (nl1)"
+      - "🇳🇴 Norway - Oslo (no1)"
+      - "🇵🇱 Poland - Warsaw (pl1)"
+      - "🇵🇹 Portugal - Lisbon (pt1)"
+      - "🇷🇴 Romania - Bucharest (ro1)"
+      - "🇷🇺 Russia - Saint Petersburg (ru1)"
+      - "🇪🇸 Spain - Valencia (es1)"
+      - "🇸🇪 Sweden - Stockholm (se1)"
+      - "🇨🇭 Switzerland - Zurich (ch1)"
+      - "🇬🇧 UK - London 2 (uk2)"
+      - "🇬🇧 UK - London 3 (uk3)"
+      - "🇬🇧 UK - London (uk1)"
+      - "🇺🇦 Ukraine - Kharkiv (ua1)"
+      - "🇨🇦 Canada - Montreal (ca1)"
+      - "🇨🇦 Canada - Toronto (new) (ca4)"
+      - "🇨🇦 Canada - Vancouver (ca2)"
+      - "🇺🇸 US Central - Chicago (us4)"
+      - "🇺🇸 US Central - Dallas (us7)"
+      - "🇺🇸 US East - Atlanta (us2)"
+      - "🇺🇸 US East - Miami (new) (us27)"
+      - "🇺🇸 US East - New York 2 (us1a)"
+      - "🇺🇸 US East - New York 3 (us1b)"
+      - "🇺🇸 US East - New York (us1)"
+      - "🇺🇸 US West - Los Angeles 1 (us3)"
+      - "🇺🇸 US West - Los Angeles 2 (us3a)"
+      - "🇺🇸 US West - Los Angeles 4 (us3c)"
+      - "🇺🇸 US West - Los Angeles 5(CN2) (us16)"
+      - "🇺🇸 US West - San Francisco (us3d)"
+      - "🇺🇸 US West - San Jose 2 (us3f)"
+      - "🇺🇸 US West - Seattle 2 (new) (us19)"
+      - "🇺🇸 US West - Seattle (us5)"
+      - "🇧🇷 Brazil - Sao Paulo (new) (br1)"
+rules:
+  - "DOMAIN-SUFFIX,pintia.cn,DIRECT"
+  - "DOMAIN-SUFFIX,chaoxing.com,DIRECT"
+  - "PROCESS-PATH,C:\\Users\\ahsan\\AppData\\Local\\cxstudy\\cxstudy.exe,DIRECT"
+  - "PROCESS-PATH,C:\\Users\\ahsan\\AppData\\Local\\cxstudy\\latest\\cxstudy.exe,DIRECT"
+  - "NETWORK,udp,REJECT"
+  - "MATCH,VPNAC"

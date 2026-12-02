@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Proxy Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⇄</span><div><h1>Proxy Bridge</h1><p>Your local connection, at a glance</p></div></div>
+    <span class="version">v1.1</span>
+  </header>
+  <main>
+    <section class="card connection" aria-labelledby="connection-title">
+      <div class="section-heading"><h2 id="connection-title">Connection</h2><span id="status-badge" class="badge checking" role="status">Checking</span></div>
+      <dl class="connection-grid">
+        <div><dt>Upstream server</dt><dd id="upstream-display">Reading Chrome settings…</dd></div>
+        <div><dt>Local listener</dt><dd id="local-display">Checking…</dd></div>
+        <div class="wide"><dt>Windows proxy</dt><dd id="windows-display">Checking…</dd></div>
+      </dl>
+      <div class="check-row"><p id="probe-display" role="status">Waiting for the native host…</p><button id="check-btn" class="text-button" type="button">Check now</button></div>
+      <p id="connection-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section class="card traffic" aria-labelledby="traffic-title">
+      <div class="section-heading"><h2 id="traffic-title">Bridge traffic</h2><span class="muted">Last 60 seconds</span></div>
+      <div class="rates"><div><span class="legend download">↓ Download</span><strong id="download-rate">—</strong></div><div><span class="legend upload">↑ Upload</span><strong id="upload-rate">—</strong></div></div>
+      <div class="chart-wrap"><canvas id="traffic-chart" role="img" aria-label="Upload and download rates over the last 60 seconds"></canvas><span id="chart-scale" class="chart-scale">0 B/s</span></div>
+      <div class="chart-axis"><span>60s ago</span><span>Now</span></div>
+      <p class="totals">Session <span>↓ <b id="download-total">0 B</b></span><span>↑ <b id="upload-total">0 B</b></span></p>
+      <p id="traffic-note" class="hint">Waiting for a traffic sample…</p>
+    </section>
+
+    <section class="card settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="toggle-row"><label for="auto-configure"><strong>Windows auto-configure</strong><span>Applies immediately</span></label><label class="switch"><input type="checkbox" id="auto-configure" aria-describedby="auto-help"><span class="slider"></span></label></div>
+      <p id="auto-help" class="hint">Waiting for confirmed settings…</p>
+      <p id="toggle-error" class="error-message" role="alert" hidden></p>
+      <details id="configuration-details">
+        <summary>Credentials & local port <span id="settings-state" role="status">Loading…</span></summary>
+        <form id="config-form">
+          <label for="username">VPN username</label>
+          <input type="text" id="username" placeholder="VPN service username" required autocomplete="username" spellcheck="false">
+          <label for="password">VPN password</label>
+          <div class="password-wrapper"><input type="password" id="password" required autocomplete="current-password"><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div>
+          <div class="port-row"><div><label for="local-port">Local listen port</label><input type="number" id="local-port" min="1025" max="65535" step="1" value="1080" required></div><p class="hint">Use VPN service credentials, not your billing email. Local HTTP proxy; not SOCKS.</p></div>
+          <button type="submit" id="save-btn" class="primary-button" disabled>Apply changes</button>
+          <p id="settings-error" class="error-message" role="alert" hidden></p>
+        </form>
+      </details>
+    </section>
+    <footer>Measures bridge traffic only. Requires proxy-aware apps.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

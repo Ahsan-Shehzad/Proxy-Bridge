@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Local Proxy Bridge",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn766GiN+cdWzxCDsCxMog4isAeXZb19OJp68yWwsXw51Ev6wmX2Hal5fR1bQ/uq0uCjj15oHq9dHJbiu/xqjuJ1R02z0BVuRigNDYgvwpyOWXZtscydHxp1EpZQ0k8usOTifAmSYP8HzYx/YvmcJltNL9D3fHnaZYCUOVpEFVL7K2MRJIqq4OGYzISKnTo9C8FPx+fvAIoXe3D/g0lNgSgl+kSA0SotkQ80UX+XwIjUFyAQVQI/Aud3nskiSibtm8LCW8/doou9fm3IIaHyP/D7KuEDIKdPCCdiwY0RaADlYVGmGuKLj8esen7URsG7d1P2e8VVQ+OSoiJzxhHTddwIDAQAB",
+  "version": "1.1.1",
+  "description": "Bridges active Chrome proxy settings (VPN.AC) to Windows system-wide traffic.",
+  "permissions": [
+    "proxy",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Local Proxy Bridge Settings"
+  }
+}

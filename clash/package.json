@@ -1,0 +1,12 @@
+{
+  "name": "proxy-bridge-clash-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local VPN.AC SecureProxy YAML exporter for Clash Verge Rev / Mihomo",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "export": "node export-clash.js",
+    "template": "node export-clash.js --template",
+    "test": "node --test test/*.test.js ../ios/test/*.test.js"
+  }
+}

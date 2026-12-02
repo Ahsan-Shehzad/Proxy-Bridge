@@ -1,0 +1,3 @@
+flag-icons 7.6.0, MIT license
+https://github.com/lipis/flag-icons
+https://registry.npmjs.org/flag-icons/-/flag-icons-7.6.0.tgz

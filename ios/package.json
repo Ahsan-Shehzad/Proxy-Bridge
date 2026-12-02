@@ -1,0 +1,12 @@
+{
+  "name": "proxy-bridge-shadowrocket-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local VPN.AC SecureProxy configuration exporter for Shadowrocket on iPhone",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "export": "node export-shadowrocket.js",
+    "template": "node export-shadowrocket.js --template",
+    "test": "node --test test/*.test.js"
+  }
+}

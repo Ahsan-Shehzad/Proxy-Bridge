@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #152a43; }
+      .title { font-size: 38px; font-weight: 700; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .body { font-size: 22px; }
+      .small { font-size: 18px; }
+      .muted { fill: #52677e; }
+      .white { fill: white; }
+      .green { fill: #097768; }
+      .mono { font-family: Consolas, monospace; font-size: 18px; fill: #d8f4ec; }
+    </style>
+  </defs>
+  <rect width="1500" height="900" rx="28" fill="#edf3f8"/>
+  <text x="56" y="72" class="title">Your VPN.AC locations, on your iPhone</text>
+  <text x="58" y="111" class="body muted">Export once on Windows. Connect directly from Shadowrocket.</text>
+  <text x="58" y="150" class="small muted">Schematic guide, not app screenshots. Labels may vary with your installed version.</text>
+
+  <rect x="48" y="185" width="440" height="630" rx="22" fill="white"/>
+  <circle cx="88" cy="230" r="23" fill="#097768"/><text x="81" y="238" class="body white">1</text>
+  <text x="128" y="238" class="heading">Export on Windows</text>
+  <rect x="77" y="280" width="382" height="248" rx="12" fill="#152a43"/>
+  <rect x="77" y="280" width="382" height="32" rx="10" fill="#30465d"/>
+  <circle cx="97" cy="296" r="4" fill="#7d99b5"/>
+  <text x="98" y="348" class="mono">export-shadowrocket.bat</text>
+  <text x="98" y="391" class="mono">All locations resolved</text>
+  <text x="98" y="430" class="mono">VPN service username: ...</text>
+  <text x="98" y="469" class="mono">Password (hidden):</text>
+  <text x="98" y="507" class="mono">PRIVATE EXPORT saved</text>
+  <text x="78" y="580" class="body">Double-click the launcher.</text>
+  <text x="78" y="617" class="body">Enter your service login locally.</text>
+  <text x="78" y="671" class="small muted">Win+R to open the output folder:</text>
+  <text x="78" y="703" class="small">%LOCALAPPDATA%\</text>
+  <text x="78" y="731" class="small">LocalProxyBridgeIOS\exports</text>
+  <rect x="76" y="756" width="383" height="36" rx="8" fill="#fff2dc"/>
+  <text x="88" y="780" class="small">The .conf contains your credentials.</text>
+
+  <rect x="530" y="185" width="440" height="630" rx="22" fill="white"/>
+  <circle cx="570" cy="230" r="23" fill="#097768"/><text x="563" y="238" class="body white">2</text>
+  <text x="610" y="238" class="heading">Transfer and activate</text>
+  <rect x="615" y="276" width="268" height="290" rx="26" fill="#152a43"/>
+  <rect x="625" y="287" width="248" height="268" rx="18" fill="#f4f7fb"/>
+  <rect x="707" y="294" width="85" height="10" rx="5" fill="#152a43"/>
+  <text x="646" y="341" class="body">Files / iCloud Drive</text>
+  <rect x="641" y="361" width="216" height="54" rx="9" fill="white" stroke="#cbd8e6"/>
+  <text x="651" y="385" class="small">VPNAC-Shadowrocket</text>
+  <text x="651" y="406" class="small muted">.conf</text>
+  <text x="650" y="451" class="small green">Share → Shadowrocket</text>
+  <rect x="642" y="479" width="214" height="49" rx="10" fill="#097768"/>
+  <text x="664" y="511" class="body white">Use Config</text>
+  <path d="M802 502 l7 7 l13 -16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <text x="560" y="615" class="body">Copy the file to private iCloud.</text>
+  <text x="560" y="652" class="body">Import from Files into the app.</text>
+  <text x="560" y="689" class="body">Config → file → Use Config.</text>
+  <text x="560" y="749" class="small muted">If Share is unavailable, use local</text>
+  <text x="560" y="776" class="small muted">Import or Data → iCloud Files.</text>
+
+  <rect x="1012" y="185" width="440" height="630" rx="22" fill="white"/>
+  <circle cx="1052" cy="230" r="23" fill="#097768"/><text x="1045" y="238" class="body white">3</text>
+  <text x="1092" y="238" class="heading">Choose and connect</text>
+  <rect x="1097" y="276" width="268" height="290" rx="26" fill="#152a43"/>
+  <rect x="1107" y="287" width="248" height="268" rx="18" fill="#f4f7fb"/>
+  <rect x="1188" y="294" width="85" height="10" rx="5" fill="#152a43"/>
+  <text x="1126" y="341" class="body">Global Routing: Config</text>
+  <text x="1126" y="383" class="body green">VPNAC</text>
+  <path d="M1127 407 l5 5 l9 -12" fill="none" stroke="#097768" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1148" y="417" class="small">India - Bangalore (in1)</text>
+  <text x="1126" y="450" class="small muted">Other provider locations...</text>
+  <rect x="1126" y="479" width="209" height="49" rx="10" fill="#097768"/>
+  <text x="1150" y="511" class="body white">Connection: ON</text>
+  <text x="1042" y="615" class="body">Global Routing → Config.</text>
+  <text x="1042" y="652" class="body">Choose a server inside VPNAC.</text>
+  <text x="1042" y="689" class="body">Connect; allow iOS VPN setup.</text>
+  <text x="1042" y="749" class="small muted">Test https://example.com/ in Safari.</text>
+  <text x="1042" y="776" class="small muted">Your PC can now be switched off.</text>
+
+  <text x="58" y="862" class="body muted">TCP + proxied DNS • Unsupported UDP rejected • No custom app signing required</text>
+</svg>

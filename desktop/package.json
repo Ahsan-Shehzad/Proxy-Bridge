@@ -1,0 +1,39 @@
+{
+  "name": "local-proxy-bridge-desktop",
+  "version": "2.4.0",
+  "private": true,
+  "description": "Independent Windows SecureProxy bridge with a system tray dashboard",
+  "author": "Local Proxy Bridge",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "icons": "node scripts/icons.js",
+    "runtime": "node -e \"require('electron')\"",
+    "build:win": "npm run icons && npm run runtime && electron-builder --win nsis zip --x64",
+    "build:dir": "npm run icons && npm run runtime && electron-builder --win --dir --x64"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.localproxy.bridge.desktop",
+    "productName": "Proxy Bridge",
+    "directories": { "output": "build", "buildResources": "assets" },
+    "files": ["*.js", "renderer/**/*", "assets/icon.png", "assets/flags/**/*", "package.json"],
+    "extraResources": [
+      { "from": "../host", "to": "backend", "filter": ["proxy.js", "ownership.js", "proxy_manager.ps1", "winhttp_manager.ps1", "server-probe.js", "routing.js", "process-owner.ps1"] },
+      { "from": "worker.js", "to": "backend/worker.js" },
+      { "from": "../ios", "to": "exporters/ios", "filter": ["export-shadowrocket.js", "lib/*.js"] },
+      { "from": "../clash", "to": "exporters/clash", "filter": ["lib/*.js"] }
+    ],
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "win": { "target": ["nsis", "zip"], "icon": "assets/icon.ico", "signAndEditExecutable": true, "signExecutable": false },
+    "nsis": { "oneClick": false, "perMachine": false, "allowElevation": false, "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false, "createStartMenuShortcut": true, "runAfterFinish": false,
+      "artifactName": "Proxy-Bridge-${version}-Setup-${arch}.${ext}" },
+    "artifactName": "Proxy-Bridge-${version}-${arch}.${ext}"
+  }
+}
